@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Calculadora de propinas para LATAM. Dividí la cuenta, calculá propina y total por persona en segundos." />
+  <meta name="theme-color" content="#f4f1ea" />
+  <title>Calculadora de Propinas — GameCode</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#calc">Saltar al contenido</a>
+
+  <div class="app-shell">
+    <!-- ============ HEADER ============ -->
+    <header class="app-header" role="banner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20" />
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 1 1 0 7H6" />
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <h1>Propinas</h1>
+          <p>Dividí la cuenta sin dolor</p>
+        </div>
+      </div>
+
+      <button
+        id="themeToggle"
+        class="icon-btn"
+        type="button"
+        aria-label="Cambiar tema"
+        aria-pressed="false"
+      >
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- ============ MAIN ============ -->
+    <main id="calc" class="card" role="main">
+      <form id="calcForm" class="form" novalidate>
+        <!-- Monto + Moneda -->
+        <section class="field-group">
+          <div class="field field-amount">
+            <label for="amount">Monto de la cuenta</label>
+            <div class="amount-input">
+              <span class="currency-symbol" id="currencySymbol" aria-hidden="true">$</span>
+              <input
+                id="amount"
+                name="amount"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                placeholder="0,00"
+                aria-describedby="amountError"
+              />
+            </div>
+            <p id="amountError" class="error-msg" role="alert"></p>
+          </div>
+
+          <div class="field field-currency">
+            <label for="currency">Moneda</label>
+            <div class="select-wrap">
+              <select id="currency" name="currency" aria-label="Elegir moneda">
+                <option value="ARS">ARS · Peso argentino</option>
+                <option value="COP">COP · Peso colombiano</option>
+                <option value="MXN">MXN · Peso mexicano</option>
+                <option value="USD">USD · Dólar</option>
+                <option value="CLP">CLP · Peso chileno</option>
+                <option value="PEN">PEN · Sol peruano</option>
+              </select>
+              <svg class="select-caret" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Propina -->
+        <section class="field">
+          <label>Seleccioná la propina</label>
+          <div class="tip-chips" role="radiogroup" aria-label="Porcentaje de propina">
+            <button type="button" class="chip" role="radio" aria-checked="false" data-tip="5">5%</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-tip="10">10%</button>
+            <button type="button" class="chip is-selected" role="radio" aria-checked="true" data-tip="15">15%</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-tip="20">20%</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-tip="25">25%</button>
+            <div class="chip chip-custom">
+              <input
+                id="customTip"
+                name="customTip"
+                type="number"
+                min="0"
+                max="100"
+                step="0.1"
+                inputmode="decimal"
+                placeholder="Custom"
+                aria-label="Porcentaje de propina personalizado (0 a 100)"
+              />
+            </div>
+          </div>
+          <p id="tipError" class="error-msg" role="alert"></p>
+        </section>
+
+        <!-- Personas -->
+        <section class="field">
+          <label for="people">Cantidad de personas</label>
+          <div class="stepper">
+            <button
+              type="button"
+              class="stepper-btn"
+              id="peopleMinus"
+              aria-label="Quitar persona"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <input
+              id="people"
+              name="people"
+              type="number"
+              min="1"
+              max="999"
+              step="1"
+              value="1"
+              inputmode="numeric"
+              aria-describedby="peopleError"
+            />
+            <button
+              type="button"
+              class="stepper-btn"
+              id="peoplePlus"
+              aria-label="Agregar persona"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+          <p id="peopleError" class="error-msg" role="alert"></p>
+        </section>
+      </form>
+
+      <!-- ============ RESULTS ============ -->
+      <section class="results" aria-live="polite" aria-atomic="true">
+        <div class="result-row">
+          <div class="result-label">
+            <span>Propina total</span>
+            <small>Suma de la propina</small>
+          </div>
+          <strong class="result-value" id="tipTotal" data-value="0">$0,00</strong>
+        </div>
+
+        <div class="result-row">
+          <div class="result-label">
+            <span>Total a pagar</span>
+            <small>Cuenta + propina</small>
+          </div>
+          <strong class="result-value" id="grandTotal" data-value="0">$0,00</strong>
+        </div>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <div class="result-row result-row-strong">
+          <div class="result-label">
+            <span>Propina por persona</span>
+            <small>Lo que pone cada uno de propina</small>
+          </div>
+          <strong class="result-value" id="tipPerPerson" data-value="0">$0,00</strong>
+        </div>
+
+        <div class="result-row result-row-hero">
+          <div class="result-label">
+            <span>Total por persona</span>
+            <small>Lo que paga cada uno</small>
+          </div>
+          <strong class="result-value result-value-hero" id="totalPerPerson" data-value="0">$0,00</strong>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" id="saveBtn">Guardar</button>
+          <button type="button" class="btn btn-primary" id="resetBtn">Limpiar</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ HISTORY ============ -->
+    <section class="history" aria-labelledby="historyTitle">
+      <header class="history-header">
+        <h2 id="historyTitle">Últimas cuentas</h2>
+        <button type="button" class="link-btn" id="clearHistoryBtn" hidden>Borrar historial</button>
+      </header>
+
+      <ul class="history-list" id="historyList" role="list">
+        <!-- items rendered by JS -->
+      </ul>
+
+      <p class="history-empty" id="historyEmpty">Todavía no guardaste ninguna cuenta.</p>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="app-footer">
+      <p>
+        Hecho con
+        <span aria-hidden="true">·</span>
+        <a href="https://gamecode.me" target="_blank" rel="noopener">GameCode</a>
+      </p>
+      <p class="kbd-hints" aria-hidden="true">
+        <kbd>Esc</kbd> limpia · <kbd>+</kbd>/<kbd>−</kbd> personas
+      </p>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
