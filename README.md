@@ -1,5 +1,7 @@
 # Calculadora de Propinas
 
+![Preview de calculadora-propinas](https://assets.gamecode.me/assets/projects/calculadora-propinas/full_desktop_light.png)
+
 ![Stack](https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20JS-127a5c)
 ![No build](https://img.shields.io/badge/build-none-0d5c46)
 ![Size](https://img.shields.io/badge/size-%3C60KB-1a1a1a)
